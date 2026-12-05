@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Art of Spell — файтинг, где заклинания пишет игрок</title>
-<meta name="description" content="Питч и прожарка основной механики: файтинг волшебников, в котором игрок пишет заклинание на свитке, а ИИ превращает его в игровое.">
+<title>Art of Spell — дуэли магов, где заклинания пишешь ты</title>
+<meta name="description" content="Файтинг без кулаков. Ты пишешь заклинание на свитке, и оно оживает. Предела силы нет.">
 <style>
 :root{
   --paper:#efe6d2; --paper-2:#e6dbc2; --ink:#1d1a16; --ink-2:#5a5145;
@@ -17,24 +17,21 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-section{padding:72px 0}
+section{padding:76px 0}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.02em}
-h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
-h3{font-size:21px}
-p{margin:0 0 14px;max-width:68ch}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
+h3{font-size:22px}
+p{margin:0 0 14px;max-width:64ch}
 .eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
-.lead{font-size:20px;color:var(--ink-2);max-width:60ch}
-kbd{font:600 14px/1 var(--mono);display:inline-block;min-width:28px;text-align:center;padding:7px 8px;border:1.5px solid currentColor;border-radius:6px;margin-right:4px}
-code{font-family:var(--mono);font-size:.9em}
+.lead{font-size:20px;color:var(--ink-2);max-width:58ch}
+kbd{font:600 14px/1 var(--mono);display:inline-block;min-width:28px;text-align:center;padding:7px 8px;border:1.5px solid currentColor;border-radius:6px;margin:0 4px 4px 0}
 
-/* hero */
 .hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .hero h1 em{font-style:italic;color:var(--red)}
 .tag{display:inline-block;font:600 12px/1 var(--mono);letter-spacing:.08em;border:1px solid var(--ink);padding:6px 9px;border-radius:99px;margin:22px 8px 0 0}
 
-/* demo */
 .demo{background:#f7f0de;border:1px solid var(--line);border-radius:4px;padding:22px;box-shadow:0 1px 0 #fff inset,0 18px 40px -24px rgba(60,40,10,.45)}
 .demo label{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);display:block;margin-bottom:10px}
 .demo textarea{width:100%;min-height:92px;resize:vertical;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font:italic 20px/1.45 var(--serif);color:var(--ink);padding:0 0 10px;outline:none}
@@ -45,46 +42,42 @@ code{font-family:var(--mono);font-size:.9em}
 .card{background:var(--char);color:var(--paper);border-radius:4px;padding:18px 20px}
 .card .name{font:600 24px/1.15 var(--serif)}
 .card .tier{font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--gold);margin-bottom:8px}
-.card .combo{margin:14px 0}
-.card .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid #3a3226;padding-top:12px}
+.card .combo{margin:14px 0 10px}
+.card .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #3a3226;padding-top:12px}
 .card .stats b{display:block;font:600 20px/1.1 var(--mono)}
 .card .stats span{font-size:12px;color:var(--ash)}
-.card .parts{font:13px/1.5 var(--mono);color:var(--ash);margin-top:12px}
-.card .warn{color:#ff8a7a;font-size:14px;margin-top:10px}
-.note{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.note{font:italic 14px/1.5 var(--serif);color:var(--ink-2);margin:12px 0 0}
 
-/* loop */
-.loop{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--ink);margin-top:32px}
+.loop{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink);margin-top:32px}
 .loop div{padding:18px 16px;border-right:1px solid var(--ink)}
 .loop div:last-child{border-right:0}
 .loop i{font:600 12px var(--mono);color:var(--red);font-style:normal}
 .loop b{display:block;font:600 18px/1.2 var(--serif);margin:6px 0}
 .loop span{font-size:14px;color:var(--ink-2)}
 
-/* roast */
-.roast{background:var(--char);color:var(--paper)}
-.roast .eyebrow{color:#ff8a7a}
-.roast .lead{color:var(--ash)}
-.burn{display:grid;grid-template-columns:56px 1fr 1fr;gap:24px;padding:26px 0;border-top:1px solid #3a3226}
-.burn .n{font:600 34px/1 var(--serif);color:#ff8a7a}
-.burn h3{margin-bottom:8px}
-.burn p{font-size:15.5px;color:var(--ash);margin:0}
-.burn .fix{border-left:2px solid var(--gold);padding-left:18px}
-.burn .fix p{color:var(--paper)}
-.burn .fix small{font:600 11px var(--mono);letter-spacing:.12em;color:var(--gold);display:block;margin-bottom:6px}
+.dark{background:var(--char);color:var(--paper)}
+.dark .eyebrow{color:#ff8a7a}
+.dark .lead{color:var(--ash)}
+.truth{display:grid;grid-template-columns:72px 1fr;gap:24px;padding:28px 0;border-top:1px solid #3a3226}
+.truth .n{font:italic 600 40px/1 var(--serif);color:var(--gold)}
+.truth h3{margin-bottom:8px;font-size:24px}
+.truth p{color:var(--ash);margin:0;max-width:62ch}
 
-/* reframe */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px}
-pre{background:var(--char-2);color:#e9dfc9;font:13.5px/1.55 var(--mono);padding:18px;border-radius:4px;overflow:auto;margin:0}
-pre .k{color:var(--gold)} pre .c{color:#8d8371}
-table{border-collapse:collapse;width:100%;font-size:15.5px;margin-top:20px}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.scrollcard{background:#f7f0de;border:1px solid var(--line);padding:26px 28px;border-radius:4px}
+.scrollcard q{display:block;font:italic 22px/1.4 var(--serif);quotes:"«" "»";margin-bottom:20px}
+.scrollcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15.5px}
+.scrollcard dt{font:600 11px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.scrollcard dd{margin:0}
+
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:20px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 td.num{font-family:var(--mono);white-space:nowrap}
 .alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.kill{color:var(--red);font-weight:600}
-ul.plain{padding-left:20px;margin:0}
-ul.plain li{margin-bottom:8px}
+.end{text-align:center}
+.end h2{font-size:clamp(32px,5.5vw,60px);max-width:16ch;margin:0 auto 18px}
+.end p{margin:0 auto;color:var(--ash)}
 footer{padding:36px 0 56px;font-size:14px;color:var(--ink-2)}
 a{color:inherit}
 
@@ -93,10 +86,8 @@ a{color:inherit}
   .loop{grid-template-columns:1fr}
   .loop div{border-right:0;border-bottom:1px solid var(--ink)}
   .loop div:last-child{border-bottom:0}
-  .burn{grid-template-columns:40px 1fr}
-  .burn .fix{grid-column:2}
-  .card .stats{grid-template-columns:repeat(2,1fr)}
-  section{padding:52px 0}
+  .truth{grid-template-columns:44px 1fr;gap:14px}
+  section{padding:54px 0}
   .tablewrap{overflow-x:auto}
 }
 </style>
@@ -106,10 +97,10 @@ a{color:inherit}
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Питч · рабочее название Art of Spell</div>
+      <div class="eyebrow">Art of Spell · дуэли магов</div>
       <h1>Файтинг без кулаков. Только заклинания, которые ты <em>написал сам</em>.</h1>
-      <p class="lead" style="margin-top:22px">Игрок пишет заклинание на свитке обычными словами. ИИ превращает текст в настоящее игровое заклинание, оценивает его силу и назначает комбинацию кнопок. Чем сильнее магия, тем длиннее комбо. Задача игрока: взломать мир волшебства и написать заклинание невероятной силы.</p>
-      <span class="tag">1 на 1</span><span class="tag">AI-first</span><span class="tag">стадия: проверка механики</span>
+      <p class="lead" style="margin-top:22px">Ты пишешь слова на свитке. Если в тебе есть сила, они оживают: обретают форму, голос и огонь. Никто не знает, откуда она берётся. Известно только, что предела у неё нет.</p>
+      <span class="tag">1 на 1</span><span class="tag">ни одного удара рукой</span><span class="tag">в разработке</span>
     </div>
 
     <div class="demo">
@@ -117,252 +108,161 @@ a{color:inherit}
       <textarea id="scroll" spellcheck="false">Огромный огненный шар, который взрывается и поджигает землю</textarea>
       <div class="chips" id="chips"></div>
       <div class="card" id="card" aria-live="polite"></div>
-      <p class="note">Это макет без ИИ: он узнаёт только отдельные слова и показывает путь от свитка до комбо. Настоящий судья будет понимать любой текст и ничем не ограничен.</p>
+      <p class="note">Этот свиток на странице слышит лишь немногие слова. Настоящий слышит всё.</p>
     </div>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <div class="eyebrow">Основная механика</div>
-    <h2>От слов до удара</h2>
-    <p class="lead">Вся игра стоит на одном цикле. Если он не доставляет удовольствия, остальное строить незачем.</p>
+    <div class="eyebrow">Путь заклинания</div>
+    <h2>От слова до удара</h2>
+    <p class="lead">В этом мире не учат заклинания по книгам. Каждый маг пишет свои.</p>
     <div class="loop">
-      <div><i>01</i><b>Свиток</b><span>Игрок описывает заклинание своими словами.</span></div>
-      <div><i>02</i><b>Суд</b><span>ИИ решает, что это заклинание делает, как выглядит и звучит.</span></div>
-      <div><i>03</i><b>Комбо</b><span>ИИ оценивает силу. Чем сильнее, тем длиннее комбинация.</span></div>
-      <div><i>04</i><b>Гримуар</b><span>Заклинание сохраняется в библиотеку игрока.</span></div>
-      <div><i>05</i><b>Дуэль</b><span>Клиенты обмениваются заклинаниями и дерутся. Победившее заклинание копируют, и гонка продолжается.</span></div>
+      <div><i>01</i><b>Свиток</b><span>Ты описываешь заклинание своими словами. Любыми.</span></div>
+      <div><i>02</i><b>Пробуждение</b><span>Слова оживают. Заклинание получает облик, движение и голос.</span></div>
+      <div><i>03</i><b>Печать</b><span>Заклинание открывает тебе свою печать: комбинацию знаков, которой его вызывают.</span></div>
+      <div><i>04</i><b>Гримуар</b><span>Заклинание остаётся с тобой навсегда.</span></div>
+      <div><i>05</i><b>Дуэль</b><span>Два мага, два гримуара. Никто не знает, что написал другой.</span></div>
     </div>
   </div>
 </section>
 
-<section class="roast">
+<section class="dark">
   <div class="wrap">
-    <div class="eyebrow">Прожарка</div>
-    <h2>Что может сломаться, когда у судьи нет ограничений</h2>
-    <p class="lead">Победа того, кто написал лучший свиток, здесь задумана. Сильное заклинание скопируют все, и это тоже задумано: чтобы снова побеждать, придётся изобрести следующее. Ограничений на ИИ-судью мы пока не ставим: механику проверяем в чистом виде. Ниже шесть мест, где она может не выдержать. Чиним только то, что сломается на практике.</p>
+    <div class="eyebrow">Что известно о магии</div>
+    <h2>Законов никто не видел. Есть только то, что заметили маги.</h2>
+    <p class="lead">Магия не объясняет себя. Почему одни слова рождают искру, а другие шторм, каждый выясняет сам.</p>
 
-    <div class="burn">
-      <div class="n">1</div>
-      <div><h3>Взлом превращается в лотерею</h3><p>Если ИИ оценивает свитки по настроению и один текст сегодня даёт слабое заклинание, а завтра сильное, взламывать нечего. Игрок не учится, он крутит рулетку.</p></div>
-      <div class="fix"><small>ЕСЛИ СЛОМАЕТСЯ</small><p>Сначала смотрим, мешает ли это вообще. Если игроки жалуются на случайность, закрепляем результат: один свиток, одно заклинание.</p></div>
+    <div class="truth">
+      <div class="n">i</div>
+      <div><h3>Предела силы нет</h3><p>Ещё не написано заклинание, сильнее которого нельзя написать. Самое могущественное из известных держится ровно до тех пор, пока кто-то не найдёт слова получше.</p></div>
     </div>
-
-    <div class="burn">
-      <div class="n">2</div>
-      <div><h3>Гонка сводится к одной цифре</h3><p>Предела силы в мире магии нет. Но если стать сильнее можно только одним способом, большим уроном, гонка становится одномерной: все копируют самое большое число и ждут следующего.</p></div>
-      <div class="fix"><small>ЕСЛИ СЛОМАЕТСЯ</small><p>Путей два, и работают оба. Силу можно наращивать без ограничений, платя всё более длинной комбинацией. И заклинания действуют друг на друга: поглощают, отражают, гасят, переворачивают, так что большое число можно победить контрой. На любое господствующее заклинание есть ответ, который ещё никто не написал.</p></div>
+    <div class="truth">
+      <div class="n">ii</div>
+      <div><h3>За силу платят печатью</h3><p>Искра вызывается двумя знаками. То, что способно сжечь арену, требует долгой печати, и пока ты её выводишь, ты открыт.</p></div>
     </div>
-
-    <div class="burn">
-      <div class="n">3</div>
-      <div><h3>Игра не сможет исполнить написанное</h3><p>Свободный судья может придумать что угодно: остановить время, поменять магов местами, переписать правила арены. Часть этого игра исполнить не сумеет или исполнит с ошибками.</p></div>
-      <div class="fix"><small>ЕСЛИ СЛОМАЕТСЯ</small><p>В прототипе языка нет вовсе: ИИ сам пишет поведение заклинания, как считает нужным. Смотрим, что из написанного игра не смогла исполнить, и только тогда решаем, нужны ли рамки.</p></div>
+    <div class="truth">
+      <div class="n">iii</div>
+      <div><h3>На любую силу есть ответ</h3><p>Заклинания действуют друг на друга. Огонь можно выпить, удар вернуть, чужую стену обратить против хозяина. Победить можно большей силой. Можно и словами, которые делают чужую силу твоей.</p></div>
     </div>
-
-    <div class="burn">
-      <div class="n">4</div>
-      <div><h3>Написал одно, получил другое</h3><p>Игрок придумал хитрый ход, а ИИ понял его буквально или упростил. Для игры про изобретательность это болезненнее, чем для любой другой.</p></div>
-      <div class="fix"><small>ЕСЛИ СЛОМАЕТСЯ</small><p>Перед сохранением игрок видит карточку: что заклинание делает на самом деле. Разрыв между замыслом и результатом это часть исследования законов магии, пока он объясним.</p></div>
+    <div class="truth">
+      <div class="n">iv</div>
+      <div><h3>Сильное трудно узнать</h3><p>У каждого заклинания есть знак, по которому его можно распознать за миг до удара. Чем оно сильнее, тем этот знак тоньше. Его выучивают, проиграв.</p></div>
     </div>
-
-    <div class="burn">
-      <div class="n">5</div>
-      <div><h3>Сильное заклинание нечитаемо совсем</h3><p>Сильные заклинания должны читаться с трудом, но читаться. Если у незнакомого заклинания нет ни одного признака, по которому его можно распознать, поражение ничему не учит.</p></div>
-      <div class="fix"><small>ЕСЛИ СЛОМАЕТСЯ</small><p>У каждого заклинания есть телеграф. Чем оно сильнее, тем он тоньше: короче, тише, похож на чужой. Его можно выучить, проиграв этому заклинанию несколько раз.</p></div>
-    </div>
-
-    <div class="burn">
-      <div class="n">6</div>
-      <div><h3>Ожидание и исполнение</h3><p>Игрок написал свиток и ждёт минуты, пока сгенерируются модель, анимация, шейдер и звук. И всё это должно одинаково отработать на двух клиентах.</p></div>
-      <div class="fix"><small>ЕСЛИ СЛОМАЕТСЯ</small><p>Для прототипа на одном компьютере это не помеха: облик собираем из заготовок, ждать готовы. К сети и генерации моделей вернёмся, когда механика докажет себя.</p></div>
+    <div class="truth">
+      <div class="n">v</div>
+      <div><h3>Слова не спрятать</h3><p>Заклинание, которое побеждает, скоро перепишут все. Значит, чтобы побеждать снова, придётся написать то, чего ещё не было.</p></div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
-    <div class="eyebrow">Роль ИИ</div>
-    <h2>ИИ здесь судья мира магии</h2>
-    <p class="lead">Он решает, что написанное значит, насколько это сильно и как выглядит. Таблиц цен, закрытых списков и запретов у него пока нет: что написал, то и получил.</p>
-    <div class="two">
-      <div>
-        <h3 style="margin-bottom:12px">Что решает ИИ</h3>
-        <ul class="plain">
-          <li>Что заклинание делает и как взаимодействует с чужими.</li>
-          <li>Насколько оно сильное, а значит, какой у него тир и комбо.</li>
-          <li>Как оно выглядит, движется и звучит, и какой у него телеграф.</li>
-        </ul>
-        <h3 style="margin:26px 0 12px">Чем он ограничен</h3>
-        <ul class="plain">
-          <li>Пока ничем. Единственное правило: чем сильнее заклинание, тем длиннее комбинация.</li>
-        </ul>
-      </div>
-<pre><span class="c">// свиток: «Зеркальная вода, которая пьёт
-// чужой огонь и возвращает его втрое»</span>
-
-<span class="k">имя</span>      Жадное зеркало
-<span class="k">делает</span>   Поглощает любой огонь, летящий
-         в мага, и возвращает втрое сильнее
-<span class="k">сила</span>     340
-<span class="k">комбо</span>    ← ↓ ↓ → ↑ X
-<span class="k">облик</span>    стоячая вода в воздухе,
-         в отражении горит чужое пламя
-<span class="k">звук</span>     глоток, потом рёв
-
-<span class="c">// поведение заклинания ИИ пишет сам.</span>
-<span class="c">// господствующий огненный шторм побеждён.</span>
-<span class="c">// ждём, кто первым напишет ответ на зеркало</span></pre>
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">Из одного гримуара</div>
+      <h2>Когда все метали огонь, кто-то написал зеркало</h2>
+      <p>Огненный шторм выигрывал каждую дуэль, и им пользовались все. Потом появился свиток в две строки, и шторм стал оружием против того, кто его вызвал.</p>
+      <p>Чем ответили на зеркало, пока неизвестно.</p>
+    </div>
+    <div class="scrollcard">
+      <q>Зеркальная вода, которая пьёт чужой огонь и возвращает его втрое</q>
+      <dl>
+        <dt>Имя</dt><dd>Жадное зеркало</dd>
+        <dt>Облик</dt><dd>Стоячая вода в воздухе. В отражении горит чужое пламя.</dd>
+        <dt>Голос</dt><dd>Глоток, потом рёв.</dd>
+        <dt>Печать</dt><dd><kbd>←</kbd><kbd>↓</kbd><kbd>↓</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>X</kbd></dd>
+      </dl>
     </div>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
-    <div class="eyebrow">Сила и сложность</div>
-    <h2>Тиры и комбинации</h2>
-    <p>Чем сильнее заклинание по оценке судьи, тем длиннее комбинация для его вызова. Верхнего тира нет: предела силы не существует, растёт только длина комбо. Баланс на этой стадии не исследуется.</p>
+    <div class="eyebrow">Круги силы</div>
+    <h2>Чем сильнее заклинание, тем длиннее печать</h2>
     <div class="tablewrap">
     <table>
-      <tr><th>Тир</th><th>Комбо</th><th>Пример</th></tr>
-      <tr><td>I</td><td class="num">2 нажатия</td><td>Искра, короткий рывок</td></tr>
-      <tr><td>II</td><td class="num">3</td><td>Ледяная стена, самонаводящийся снаряд</td></tr>
-      <tr><td>III</td><td class="num">4</td><td>Взрывной шар с горящей землёй</td></tr>
+      <tr><th>Круг</th><th>Печать</th><th>Что в нём встречали</th></tr>
+      <tr><td>I</td><td class="num">2 знака</td><td>Искра, короткий рывок</td></tr>
+      <tr><td>II</td><td class="num">3</td><td>Ледяная стена, кинжал, который сам находит цель</td></tr>
+      <tr><td>III</td><td class="num">4</td><td>Шар, после которого горит земля</td></tr>
       <tr><td>IV</td><td class="num">5</td><td>Зеркало, возвращающее чужой огонь</td></tr>
       <tr><td>V</td><td class="num">6</td><td>Призыв дракона</td></tr>
-      <tr><td>VI и выше</td><td class="num">7 и больше</td><td>То, что ещё никто не написал</td></tr>
+      <tr><td>VI и дальше</td><td class="num">7 и больше</td><td>То, что ещё никто не написал</td></tr>
     </table>
     </div>
   </div>
 </section>
 
-<section>
+<section class="dark end">
   <div class="wrap">
-    <div class="eyebrow">Что проверяем</div>
-    <h2>Четыре гипотезы и условия, при которых мы останавливаемся</h2>
-    <p>Пороги стартовые, взяты как точка отсчёта для плейтестов.</p>
-    <div class="tablewrap">
-    <table>
-      <tr><th>Гипотеза</th><th>Как меряем</th><th>Цель</th><th>Стоп</th></tr>
-      <tr><td><b>Писать заклинания это навык.</b> Игрок учится законам магии и пишет всё сильнее.</td><td>За сессию из 10 свитков сравниваем силу первых и последних; просим назвать закон, который игрок открыл</td><td>сила растёт, большинство называет хотя бы один закон</td><td class="kill">сила выглядит случайной</td></tr>
-      <tr><td><b>Гонка не кончается.</b> На господствующее заклинание находится ответ.</td><td>Даём тестерам сильнейшее заклинание прошлой группы и просим его победить</td><td>ответ находят в каждом раунде, и силой, и контрой</td><td class="kill">найдено заклинание без ответа</td></tr>
-      <tr><td><b>Сильное читается с трудом, но читается.</b></td><td>Доля верных реакций на незнакомое заклинание в первом бою и в пятом</td><td>в пятом заметно выше, чем в первом</td><td class="kill">не растёт</td></tr>
-      <tr><td><b>ИИ успевает.</b> От свитка до играбельного заклинания проходит немного.</td><td>Время до первого каста</td><td class="num">≤ 15 с</td><td class="kill">больше минуты</td></tr>
-    </table>
-    </div>
-
-    <div class="two" style="margin-top:44px">
-      <div>
-        <h3 style="margin-bottom:12px">Прототип</h3>
-        <ul class="plain">
-          <li>2D, два игрока за одним компьютером, одна арена.</li>
-          <li>ИИ-судья без ограничений: сам решает эффект, силу и облик и сам пишет поведение заклинания.</li>
-          <li>Заклинания взаимодействуют друг с другом.</li>
-          <li>Облик из параметрических частиц и процедурного звука.</li>
-          <li>Карточка: что заклинание делает на самом деле.</li>
-        </ul>
-      </div>
-      <div>
-        <h3 style="margin-bottom:12px">Отдельные механики, не сейчас</h3>
-        <ul class="plain">
-          <li>Кулдаун на создание заклинаний.</li>
-          <li>Авторство и слава изобретателя.</li>
-          <li>Баланс: цифры урона, маны, времени каста.</li>
-          <li>Генерация 3D-моделей и анимаций, сетевая игра.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="eyebrow">Открытые вопросы</div>
-    <h2>Что ещё не решено</h2>
-    <ul class="plain">
-      <li>Нужно ли вообще постоянство: должен ли один и тот же свиток всегда давать одно и то же заклинание?</li>
-      <li>Что сломается первым, когда у судьи нет ограничений?</li>
-      <li>Нужны ли миру магии законы, написанные нами, или хватит того, как судит модель?</li>
-      <li>Сколько заклинаний игрок берёт в бой?</li>
-    </ul>
+    <h2>Мир волшебства можно взломать.</h2>
+    <p>Нужны только правильные слова. Их ещё никто не нашёл.</p>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Art of Spell, рабочее название. Документ для обсуждения основной механики. <a href="https://github.com/zero-to-tour/art-of-spell">Репозиторий</a></div>
+  <div class="wrap">Art of Spell, рабочее название. <a href="https://github.com/zero-to-tour/art-of-spell">Репозиторий</a></div>
 </footer>
 
 <script>
 (function(){
   var ELEMENTS=[
-    ['fire','Огненный',/огн|огон|плам|пожар|жар|горя|поджиг/],
-    ['ice','Ледяной',/л[её]д|льд|мороз|замор|снеж|стуж/],
-    ['bolt','Грозовой',/молни|гром|электр|гроз|разряд/],
-    ['shadow','Теневой',/тен[ьеи]|тьм|мрак|ноч|проклят/],
-    ['water','Водяной',/вод[аыяо]|волн|прилив|дожд/],
-    ['earth','Каменный',/земл|кам[ен]|скал|песо?к/],
-    ['wind','Вихревой',/вет[еро]|вихр|ураган|смерч/],
-    ['light','Сияющий',/свет|солн|сия|звезд|звёзд/]
+    ['Огненный',/огн|огон|плам|пожар|жар|горя|поджиг/],
+    ['Ледяной',/л[её]д|льд|мороз|замор|снеж|стуж/],
+    ['Грозовой',/молни|гром|электр|гроз|разряд/],
+    ['Теневой',/тен[ьеи]|тьм|мрак|ноч|проклят/],
+    ['Водяной',/вод[аыяо]|волн|прилив/],
+    ['Каменный',/земл|кам[ен]|скал|песо?к/],
+    ['Вихревой',/вет[еро]|вихр|ураган|смерч/],
+    ['Сияющий',/свет|солн|сия|зв[её]зд/]
   ];
   var FORMS=[
-    ['summon','призыв','ый',6,/призыв|голем|дух|звер|дракон|феникс|волк|армия/],
-    ['rain','дождь','ый',5,/с неба|метеор|обруш|град|ливень|дождь из/],
-    ['beam','луч','ый',4,/луч|поток|струя/],
-    ['shield','щит','ый',3,/стен|щит|барьер|купол|защи/],
-    ['zone','круг','ый',3,/зон|луж|поле|круг|ловушк|болот/],
-    ['blink','рывок','ый',2,/телепорт|рывок|исчез|перемещ|скольж/],
-    ['projectile','снаряд','ый',2,/шар|снаряд|стрел|копь|кинжал|брос|пул/]
+    ['призыв',6,/призыв|голем|дух|звер|дракон|феникс|волк|армия/],
+    ['дождь',5,/с неба|метеор|обруш|град|ливень/],
+    ['луч',4,/луч|поток|струя/],
+    ['щит',3,/стен|щит|барьер|купол|защи|зеркал/],
+    ['круг',3,/зон|луж|поле|круг|ловушк|болот/],
+    ['рывок',2,/телепорт|рывок|исчез|перемещ|скольж/],
+    ['снаряд',2,/шар|снаряд|стрел|копь|кинжал|брос/]
   ];
   var MODS=[
-    ['огромный',3,/огромн|гигант|мощн|разруш|колоссал/],
-    ['самонаведение',2,/самонавод|преслед|догоня|ищет/],
-    ['взрыв',2,/взрыв|взрыва|разрыва/],
-    ['контроль',2,/замедл|заморажив|оглуш|стан|сковыв|парализ/],
-    ['след на земле',2,/поджигает землю|оставляет|луж|след/],
-    ['отражение',2,/отраж|рикошет/],
-    ['множество',2,/три |трой|множ|рой|град|десят/],
-    ['быстрый',1,/быстр|мгновенн|молниеносн/],
-    ['исцеление',2,/исцел|леч|вампир|восстанавл/]
+    [3,/огромн|гигант|мощн|разруш|колоссал/],[2,/самонавод|преслед|догоня|ищет|находит/],
+    [2,/взрыв|разрыва/],[2,/замедл|заморажив|оглуш|сковыв|парализ/],[2,/поджигает землю|оставляет|след/],
+    [2,/отраж|рикошет|возвращ/],[2,/три |трой|множ|рой|десят/],[1,/быстр|мгновенн/],[2,/исцел|леч|пь[её]т|восстанавл/]
   ];
-  var BOOST=/убива|ваншот|бесконечн|\d{3,}|неуязвим|невероятн|абсолютн|всё сущее|уничтож/;
-  var DIRS=['←','↓','→','↑'], BTNS=['X','Y','A','B'], ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+  var BOOST=/убива|бесконечн|\d{3,}|неуязвим|невероятн|абсолютн|вс[её] сущее|уничтож/;
+  var DIRS=['←','↓','→','↑'], BTNS=['X','Y','A','B'], ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
   var SAMPLES=['Искра','Ледяная стена, которая замедляет врага','Три самонаводящихся теневых кинжала','Призываю огромного каменного голема','Метеоры с неба, которые уничтожают всё сущее'];
 
   function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-  function compile(text){
-    var t=' '+text.toLowerCase()+' ';
-    var el=null,form=null,mods=[],cost=0,i;
-    for(i=0;i<ELEMENTS.length;i++)if(ELEMENTS[i][2].test(t)){el=ELEMENTS[i];break}
-    for(i=0;i<FORMS.length;i++)if(FORMS[i][4].test(t)){form=FORMS[i];break}
+  function awaken(text){
+    var t=' '+text.toLowerCase()+' ',el=null,form=null,power=0,i;
+    for(i=0;i<ELEMENTS.length;i++)if(ELEMENTS[i][1].test(t)){el=ELEMENTS[i];break}
+    for(i=0;i<FORMS.length;i++)if(FORMS[i][2].test(t)){form=FORMS[i];break}
     if(!form)form=FORMS[FORMS.length-1];
-    cost+=form[3]; if(el)cost+=1;
-    for(i=0;i<MODS.length;i++)if(MODS[i][2].test(t)){mods.push(MODS[i]);cost+=MODS[i][1]}
-    if(BOOST.test(t))cost+=18;
-    var tier=cost<=3?0:Math.ceil(cost/3)-1;
-    var len=tier+2;
-    var h=hash(text.trim().toLowerCase()),combo=[];
-    for(i=0;i<len-1;i++){combo.push(DIRS[h&3]);h=(h>>>2)|((h&3)<<30)}
-    combo.push(BTNS[h&3]);
-    return {
-      name:(el?el[1]+' ':'Сырой ')+form[1], tier:tier, cost:cost, combo:combo,
-      cast:6+cost*3, recovery:8+cost*2, mana:cost*5, dmg:Math.round(cost*7.5),
-      parts:[form[1]+' '+form[3]].concat(el?['стихия 1']:[]).concat(mods.map(function(m){return m[0]+' '+m[1]})),
-      empty:!text.trim()
-    };
+    power+=form[1]+(el?1:0);
+    for(i=0;i<MODS.length;i++)if(MODS[i][1].test(t))power+=MODS[i][0];
+    if(BOOST.test(t))power+=18;
+    var circle=power<=3?0:Math.ceil(power/3)-1,len=circle+2;
+    var h=hash(text.trim().toLowerCase()),seal=[];
+    for(i=0;i<len-1;i++){seal.push(DIRS[h&3]);h=(h>>>2)|((h&3)<<30)}
+    seal.push(BTNS[h&3]);
+    return {name:(el?el[0]+' ':'Безымянный ')+form[0],circle:circle,seal:seal,power:Math.round(power*7.5),empty:!text.trim()};
   }
 
   var ta=document.getElementById('scroll'),card=document.getElementById('card'),chips=document.getElementById('chips');
   function render(){
-    var s=compile(ta.value);
-    if(s.empty){card.innerHTML='<div class="tier">ПУСТОЙ СВИТОК</div><div class="name">Напиши заклинание</div>';return}
+    var s=awaken(ta.value);
+    if(s.empty){card.innerHTML='<div class="tier">СВИТОК ПУСТ</div><div class="name">Напиши заклинание</div>';return}
     card.innerHTML=
-      '<div class="tier">ТИР '+(ROMAN[s.tier]||s.tier+1)+'</div>'+
+      '<div class="tier">КРУГ '+(ROMAN[s.circle]||s.circle+1)+'</div>'+
       '<div class="name">'+esc(s.name)+'</div>'+
-      '<div class="combo">'+s.combo.map(function(k){return '<kbd>'+k+'</kbd>'}).join('')+'</div>'+
-      '<div class="stats" style="grid-template-columns:1fr 1fr"><div><b>'+s.dmg+'</b><span>сила</span></div><div><b>'+s.combo.length+'</b><span>нажатий</span></div></div>';
+      '<div class="combo">'+s.seal.map(function(k){return '<kbd>'+k+'</kbd>'}).join('')+'</div>'+
+      '<div class="stats"><div><b>'+s.power+'</b><span>сила</span></div><div><b>'+s.seal.length+'</b><span>знаков в печати</span></div></div>';
   }
   SAMPLES.forEach(function(x){
     var b=document.createElement('button');b.type='button';b.textContent=x;
